@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>/* errores al Neon Arcade (si va dentro del marco), para arreglarlos */
+(function(){if(parent===window)return;var n=0;function m(t){if(n++<20)try{parent.postMessage({neonDiag:'rider: '+String(t).slice(0,600)},'*')}catch(e){}}
+addEventListener('error',function(e){m('ERROR '+(e.message||(e.target&&(e.target.src||e.target.href))||'?')+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''))},true);
+addEventListener('unhandledrejection',function(e){m('PROMESA '+(e.reason&&(e.reason.message||e.reason)))});
+addEventListener('load',function(){setTimeout(function(){var c=document.querySelector('canvas');var g=null;try{g=c&&(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}m('cargado canvas='+!!c+' '+(c?c.width+'x'+c.height:''))},4000)});})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Neon Rider — juego de motos neón gratis en el navegador</title>
